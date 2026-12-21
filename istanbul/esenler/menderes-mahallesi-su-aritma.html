@@ -85,6 +85,14 @@
       "@type": "Answer",
       "text": "Evet, teknisyenimizin cihaza ulaşabilmesi için randevu saatinde adreste birinin bulunması gerekir."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Her marka cihaza bakıyor musunuz?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ev tipi su arıtma cihazlarının yaygın modellerinde hizmet veriyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli."
+     }
     }
    ]
   }
@@ -92,6 +100,7 @@
 }
 </script>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/bolge.css">
 </head>
 <body>
 
@@ -115,83 +124,125 @@
   </div>
 </header>
 
-<section class="page-banner">
+<section class="page-banner bg-banner">
   <div class="banner-bg-slides">
     <img src="/assets/ai/servis-2-mavi-led-tezgah.jpg" class="active" alt="Menderes Mahallesi Su Arıtma Servisi">
     <img src="/assets/ai/servis-6-duvar-montaj.jpg" alt="Menderes Mahallesi Su Arıtma Servisi">
   </div>
   <div class="banner-overlay"></div>
+  <svg class="hero-rings" viewBox="0 0 200 200" style="right:-100px;top:-70px;width:380px;height:380px;">
+    <circle cx="100" cy="100" r="95" fill="none" stroke="#4FE0D4" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="72" fill="none" stroke="#4FE0D4" stroke-opacity="0.2" stroke-width="1.5"/>
+  </svg>
   <div class="container">
-    <h1>Menderes Mahallesi Su Arıtma Servisi</h1>
+    <span class="bg-kicker"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Esenler · Avrupa Yakası</span>
+    <h1>Menderes Mahallesi <em>Su Arıtma Servisi</em></h1>
+    <p class="bg-lead">Esenler Menderes Mahallesi adresinizde filtre değişimi, periyodik bakım, montaj ve arıza onarımı. Randevu saatinde teknisyenimiz kapınızda.</p>
+    <div class="bg-cta">
+      <a href="tel:08503078834" class="btn btn-primary">📞 0850 307 88 34</a>
+      <a href="#randevu" class="btn btn-ghost">Online Randevu Al</a>
+    </div>
+    <div class="bg-stats"><div class="bg-stat"><b>Esenler</b><span>İlçe</span></div><div class="bg-stat"><b>4</b><span>Hizmet</span></div><div class="bg-stat"><b>Randevulu</b><span>Yerinde servis</span></div></div>
     <div class="crumb"><a href="/">Ana Sayfa</a><span>/</span><a href="/istanbul">İstanbul</a><span>/</span><a href="/istanbul/esenler-su-aritma">Esenler</a><span>/</span><span>Menderes Mahallesi</span></div>
   </div>
 </section>
 
-<section class="section">
+<section class="bg-section">
   <div class="container">
-    <div class="rich-content">
-      <p>Menderes Mahallesi&#x27;nde kullandığınız su arıtma cihazının filtre değişimi, bakımı veya arızası için tek yapmanız gereken bizi aramak ya da formu doldurmak. Size uygun gün ve saati birlikte belirliyoruz.</p>
-      <div class="svc-cta">
-        <a href="tel:08503078834" class="btn btn-primary">Hemen Ara: 0850 307 88 34</a>
-        <a href="#randevu" class="btn btn-outline">Randevu Oluştur</a>
-      </div>
-      <h3>Menderes Mahallesi&#x27;nde verdiğimiz hizmetler</h3>
-      <ul class="svc-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/filtre-degisimi" class="card-link"><strong>Filtre değişimi</strong></a> – ön filtre, karbon filtre ve membran değişimi</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/su-aritma-bakimi" class="card-link"><strong>Periyodik bakım</strong></a> – basınç, akış, tank ve hijyen kontrolü</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/cihaz-montaji" class="card-link"><strong>Cihaz montajı</strong></a> – tezgah altı ve tezgah üstü kurulum, taşınma montajı</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/ariza-onarim" class="card-link"><strong>Arıza ve onarım</strong></a> – su gelmemesi, sızıntı, pompa ve tank sorunları</span></li>
-      </ul>
-      <h3>Servis nasıl işler?</h3>
-      <ol class="svc-steps">
-        <li><strong>Randevu</strong><span>Bizi arayın ya da aşağıdaki formu doldurun, size uygun gün ve saati birlikte belirleyelim.</span></li>
-        <li><strong>Yerinde kontrol</strong><span>Teknisyenimiz adresinize gelir, cihazı inceler ve yapılacak işlemi size anlatır.</span></li>
-        <li><strong>Servis</strong><span>Onayınızla işlemi tamamlar, cihazı test ederek teslim ederiz.</span></li>
-        <li><strong>Takip</strong><span>Bir sonraki bakım ve filtre değişim zamanını kayda alır, zamanı geldiğinde hatırlatırız.</span></li>
-      </ol>
-      <h3>Sıkça sorulan sorular</h3>
-      <div class="svc-faq">
+    <div class="bg-intro">
+      <div><p>Menderes Mahallesi&#x27;nde kullandığınız su arıtma cihazının filtre değişimi, bakımı veya arızası için tek yapmanız gereken bizi aramak ya da formu doldurmak. Size uygun gün ve saati birlikte belirliyoruz.</p><p>Yeni aldığınız cihazın montajı, taşınma sonrası yeniden kurulum ya da sızıntı gibi arızalar için de randevu oluşturabilirsiniz.</p><div class="bg-checks"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Randevulu servis</div><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Yerinde tespit</div><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Onayınız olmadan işlem yok</div><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Garantili parça ve işçilik</div></div></div>
+      <div class="bg-img"><img src="/assets/ai/servis-8-ada-tezgah.jpg" alt="Su arıtma servisi" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+<section class="bg-section alt">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Hizmetlerimiz</span><h2>Menderes Mahallesi&#x27;nde verdiğimiz hizmetler</h2><p>İhtiyacınıza uygun hizmeti seçin, randevunuzu oluşturalım.</p></div>
+    <div class="bg-svc">
+      <a href="/filtre-degisimi" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.85.99 6.57 2.6"/><path d="M21 3v6h-6"/></svg></div><h3>Filtre Değişimi</h3><p>Ön filtre, karbon filtre ve membran değişimi; değişim sonrası akış ve sızdırmazlık testi.</p><span class="more">Detaylı bilgi →</span></a>
+      <a href="/su-aritma-bakimi" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Periyodik Bakım</h3><p>Basınç, akış, tank ve hijyen kontrolü ile cihazınızın verimli çalışmasını sağlarız.</p><span class="more">Detaylı bilgi →</span></a>
+      <a href="/cihaz-montaji" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Cihaz Montajı</h3><p>Tezgah altı ve tezgah üstü kurulum, taşınma sonrası söküm ve yeniden montaj.</p><span class="more">Detaylı bilgi →</span></a>
+      <a href="/ariza-onarim" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><h3>Arıza ve Onarım</h3><p>Su gelmemesi, sızıntı, pompa ve tank sorunlarında yerinde tespit ve onarım.</p><span class="more">Detaylı bilgi →</span></a>
+    </div>
+  </div>
+</section>
+<section class="bg-section">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Nasıl Çalışıyoruz</span><h2>4 adımda servis</h2></div>
+    <div class="bg-steps">
+      <div class="bg-step"><b>Randevu</b><span>Bizi arayın ya da formu doldurun, size uygun gün ve saati birlikte belirleyelim.</span></div>
+      <div class="bg-step"><b>Yerinde kontrol</b><span>Teknisyenimiz adresinize gelir, cihazı inceler ve yapılacak işlemi size anlatır.</span></div>
+      <div class="bg-step"><b>Servis</b><span>Onayınızla işlemi tamamlar, cihazı test ederek teslim ederiz.</span></div>
+      <div class="bg-step"><b>Takip</b><span>Bir sonraki bakım ve filtre değişim zamanını kayda alır, zamanı geldiğinde hatırlatırız.</span></div>
+    </div>
+  </div>
+</section>
+<section class="bg-section" style="padding-top:0;">
+  <div class="container">
+    <div class="bg-band">
+      <div><h3>Menderes Mahallesi&#x27;nde su arıtma servisine mi ihtiyacınız var?</h3><p>Hemen arayın, size uygun gün ve saati birlikte belirleyelim.</p></div>
+      <a href="tel:08503078834" class="tel"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0850 307 88 34</a>
+    </div>
+  </div>
+</section>
+<section class="bg-section alt" id="randevu">
+  <div class="container">
+    <div class="bg-two">
+      <div>
+        <div class="section-head" style="margin-bottom:26px;"><span class="kicker">Merak Edilenler</span><h2>Sıkça sorulan sorular</h2></div>
+        <div class="svc-faq">
         <details><summary>Menderes Mahallesi&#x27;nde arızalı su arıtma cihazına bakıyor musunuz?</summary><p>Evet. Su gelmemesi, sızıntı, pompanın durmadan çalışması gibi arızalarda teknisyenimiz Menderes Mahallesi adresinize gelerek sorunu yerinde tespit eder.</p></details>
         <details><summary>Bakım için evde bulunmam gerekiyor mu?</summary><p>Evet, teknisyenimizin cihaza ulaşabilmesi için randevu saatinde adreste birinin bulunması gerekir.</p></details>
+        <details><summary>Her marka cihaza bakıyor musunuz?</summary><p>Ev tipi su arıtma cihazlarının yaygın modellerinde hizmet veriyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli.</p></details>
+        </div>
       </div>
-      <h3>Esenler ilçesindeki diğer mahalleler</h3>
-      <div class="svc-others">
-        <a href="/istanbul/esenler/mimar-sinan-mahallesi-su-aritma">Mimar Sinan Mahallesi</a>
-        <a href="/istanbul/esenler/namik-kemal-mahallesi-su-aritma">Namık Kemal Mahallesi</a>
-        <a href="/istanbul/esenler/nine-hatun-mahallesi-su-aritma">Nine Hatun Mahallesi</a>
-        <a href="/istanbul/esenler/orucreis-mahallesi-su-aritma">Oruçreis Mahallesi</a>
-        <a href="/istanbul/esenler/tuna-mahallesi-su-aritma">Tuna Mahallesi</a>
-        <a href="/istanbul/esenler/turgut-reis-mahallesi-su-aritma">Turgut Reis Mahallesi</a>
-        <a href="/istanbul/esenler/yavuz-selim-mahallesi-su-aritma">Yavuz Selim Mahallesi</a>
-        <a href="/istanbul/esenler/15-temmuz-mahallesi-su-aritma">15 Temmuz Mahallesi</a>
-        <a href="/istanbul/esenler/birlik-mahallesi-su-aritma">Birlik Mahallesi</a>
-        <a href="/istanbul/esenler/cifte-havuzlar-mahallesi-su-aritma">Çifte Havuzlar Mahallesi</a>
-        <a href="/istanbul/esenler/davutpasa-mahallesi-su-aritma">Davutpaşa Mahallesi</a>
-        <a href="/istanbul/esenler/fatih-mahallesi-su-aritma">Fatih Mahallesi</a>
-        <a href="/istanbul/esenler-su-aritma">Tüm Esenler mahalleleri →</a>
+      <div class="bg-formcard">
+        <h3>Online randevu talebi</h3>
+        <p>Formu doldurun, ekibimiz sizi arayarak uygun gün ve saati belirlesin.</p>
+        <form class="form" action="https://formsubmit.co/de685ffa2ce98a910329b1fe1a10a7a1" method="POST">
+          <input type="hidden" name="_subject" value="Yeni Randevu Talebi - Filtre Bakım ve Onarım (Esenler / Menderes Mahallesi)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://filtrebakimveonarim.com/tesekkurler">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="il" value="İstanbul"><input type="hidden" name="mahalle" value="Menderes Mahallesi">
+          <label>Ad Soyad</label>
+          <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
+          <label>Telefon</label>
+          <input type="tel" name="telefon" placeholder="05XX XXX XX XX" inputmode="tel" pattern="[0-9 ()+\-]{10,17}" title="Lütfen geçerli bir telefon numarası girin (örn. 0532 123 45 67)" required>
+          <label>İlçe</label>
+          <input type="text" name="ilce" value="Esenler" placeholder="İlçeniz" required>
+          <label>Mesajınız</label>
+          <textarea name="mesaj" placeholder="Talebinizi kısaca yazın"></textarea>
+          <label class="kvkk-row">
+            <input type="checkbox" required style="width:auto;">
+            <span><a href="/kvkk" style="color:var(--teal);font-weight:600;">KVKK Aydınlatma Metni</a>'ni okudum ve bilgilendirildim.</span>
+          </label>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;">Randevu Talebi Gönder</button>
+        </form>
       </div>
-      <h3 id="randevu">Randevu talebi oluşturun</h3>
-      <form class="form form-rect" action="https://formsubmit.co/de685ffa2ce98a910329b1fe1a10a7a1" method="POST">
-        <input type="hidden" name="_subject" value="Yeni Randevu Talebi - Filtre Bakım ve Onarım (Esenler / Menderes Mahallesi)">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://filtrebakimveonarim.com/tesekkurler">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="il" value="İstanbul"><input type="hidden" name="mahalle" value="Menderes Mahallesi">
-        <label>Ad Soyad</label>
-        <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
-        <label>Telefon</label>
-        <input type="tel" name="telefon" placeholder="05XX XXX XX XX" inputmode="tel" pattern="[0-9 ()+\-]{10,17}" title="Lütfen geçerli bir telefon numarası girin (örn. 0532 123 45 67)" required>
-        <label>İlçe</label>
-        <input type="text" name="ilce" value="Esenler" required>
-        <label>Mesajınız</label>
-        <textarea name="mesaj" placeholder="Talebinizi kısaca yazın"></textarea>
-        <label class="kvkk-row">
-          <input type="checkbox" required style="width:auto;">
-          <span><a href="/kvkk" style="color:var(--teal);font-weight:600;">KVKK Aydınlatma Metni</a>'ni okudum ve bilgilendirildim.</span>
-        </label>
-        <button type="submit" class="btn btn-primary" style="justify-content:center;">Randevu Talebi Gönder</button>
-      </form>
+    </div>
+  </div>
+</section>
+<section class="bg-section">
+  <div class="container">
+    <div class="bg-head">
+      <div class="section-head"><span class="kicker">Esenler</span><h2>Esenler ilçesindeki diğer mahalleler</h2></div>
+      <a href="/istanbul/esenler-su-aritma" class="btn btn-outline">Tüm Esenler mahalleleri →</a>
+    </div>
+    <div class="bg-grid mah">
+      <a href="/istanbul/esenler/mimar-sinan-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Mimar Sinan Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/namik-kemal-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Namık Kemal Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/nine-hatun-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Nine Hatun Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/orucreis-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Oruçreis Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/tuna-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Tuna Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/turgut-reis-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Turgut Reis Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/yavuz-selim-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Yavuz Selim Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/15-temmuz-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>15 Temmuz Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/birlik-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Birlik Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/cifte-havuzlar-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Çifte Havuzlar Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/davutpasa-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Davutpaşa Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/esenler/fatih-mahallesi-su-aritma" class="bg-card avrupa" data-ara=""><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Fatih Mahallesi</b><small>Esenler</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
 </section>

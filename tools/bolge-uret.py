@@ -64,10 +64,23 @@ def mutlak(s):
 UST = mutlak(re.search(r'<header>.*?</header>', kaynak, re.S).group(0)).replace(' class="active"','')
 ALT = mutlak(re.search(r'<footer>.*</html>', kaynak, re.S).group(0))
 
-def sayfa(baslik, aciklama, yol, h1, crumbs, govde, ldjson, gorsel):
+SV = {  # ikonlar
+ 'pin':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+ 'ok':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ 'ara':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+ 'tel':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+ 'tik':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+ 'filtre':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.85.99 6.57 2.6"/><path d="M21 3v6h-6"/></svg>',
+ 'bakim':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+ 'montaj':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+ 'ariza':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>',
+}
+
+def sayfa(baslik, aciklama, yol, h1_html, h1_duz, kicker, lead, stats, crumbs, govde, ldjson, gorsel, ust_ek=''):
     url = SITE + yol
     cr = '<span>/</span>'.join((f'<a href="{u}">{e(a)}</a>' if u else f'<span>{e(a)}</span>') for a,u in crumbs)
-    return f'''<!DOCTYPE html>
+    st = ''.join(f'<div class="bg-stat"><b>{e(b)}</b><span>{e(t)}</span></div>' for b,t in stats)
+    return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
@@ -90,32 +103,38 @@ def sayfa(baslik, aciklama, yol, h1, crumbs, govde, ldjson, gorsel):
 {json.dumps(ldjson, ensure_ascii=False, indent=1)}
 </script>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/bolge.css">
 </head>
 <body>
 
 {UST}
 
-<section class="page-banner">
+<section class="page-banner bg-banner">
   <div class="banner-bg-slides">
-    <img src="/assets/ai/{gorsel[0]}" class="active" alt="{e(h1)}">
-    <img src="/assets/ai/{gorsel[1]}" alt="{e(h1)}">
+    <img src="/assets/ai/{gorsel[0]}" class="active" alt="{e(h1_duz)}">
+    <img src="/assets/ai/{gorsel[1]}" alt="{e(h1_duz)}">
   </div>
   <div class="banner-overlay"></div>
+  <svg class="hero-rings" viewBox="0 0 200 200" style="right:-100px;top:-70px;width:380px;height:380px;">
+    <circle cx="100" cy="100" r="95" fill="none" stroke="#4FE0D4" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="72" fill="none" stroke="#4FE0D4" stroke-opacity="0.2" stroke-width="1.5"/>
+  </svg>
   <div class="container">
-    <h1>{e(h1)}</h1>
+    <span class="bg-kicker">{SV['pin']}{e(kicker)}</span>
+    <h1>{h1_html}</h1>
+    <p class="bg-lead">{e(lead)}</p>
+    <div class="bg-cta">
+      <a href="{TEL_LINK}" class="btn btn-primary">📞 {TEL}</a>
+      <a href="#randevu" class="btn btn-ghost">Online Randevu Al</a>
+    </div>
+    <div class="bg-stats">{st}</div>
     <div class="crumb">{cr}</div>
   </div>
 </section>
-
-<section class="section">
-  <div class="container">
-    <div class="rich-content">
+{ust_ek}
 {govde}
-    </div>
-  </div>
-</section>
 
-{ALT}'''
+{ALT}"""
 
 def ld(ad_hizmet, aciklama, yol, alan, crumbs, sss):
     g = [{"@type":"Service","name":ad_hizmet,"description":aciklama,"serviceType":"Su Arıtma Bakım, Filtre Değişimi ve Onarım","url":SITE+yol,
@@ -125,59 +144,89 @@ def ld(ad_hizmet, aciklama, yol, alan, crumbs, sss):
     if sss: g.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":c}} for q,c in sss]})
     return {"@context":"https://schema.org","@graph":g}
 
-def hizmet_listesi(yer):
-    return f'''      <h3>{e(yer)} verdiğimiz hizmetler</h3>
-      <ul class="svc-list">
-        <li>{IKON}<span><a href="/filtre-degisimi" class="card-link"><strong>Filtre değişimi</strong></a> – ön filtre, karbon filtre ve membran değişimi</span></li>
-        <li>{IKON}<span><a href="/su-aritma-bakimi" class="card-link"><strong>Periyodik bakım</strong></a> – basınç, akış, tank ve hijyen kontrolü</span></li>
-        <li>{IKON}<span><a href="/cihaz-montaji" class="card-link"><strong>Cihaz montajı</strong></a> – tezgah altı ve tezgah üstü kurulum, taşınma montajı</span></li>
-        <li>{IKON}<span><a href="/ariza-onarim" class="card-link"><strong>Arıza ve onarım</strong></a> – su gelmemesi, sızıntı, pompa ve tank sorunları</span></li>
-      </ul>'''
+def hizmetler(baslik, alt):
+    kart = lambda ik,u,a,t: f'<a href="{u}" class="service-card"><div class="service-icon">{SV[ik]}</div><h3>{a}</h3><p>{t}</p><span class="more">Detaylı bilgi →</span></a>'
+    return f"""<section class="bg-section alt">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Hizmetlerimiz</span><h2>{e(baslik)}</h2><p>{e(alt)}</p></div>
+    <div class="bg-svc">
+      {kart('filtre','/filtre-degisimi','Filtre Değişimi','Ön filtre, karbon filtre ve membran değişimi; değişim sonrası akış ve sızdırmazlık testi.')}
+      {kart('bakim','/su-aritma-bakimi','Periyodik Bakım','Basınç, akış, tank ve hijyen kontrolü ile cihazınızın verimli çalışmasını sağlarız.')}
+      {kart('montaj','/cihaz-montaji','Cihaz Montajı','Tezgah altı ve tezgah üstü kurulum, taşınma sonrası söküm ve yeniden montaj.')}
+      {kart('ariza','/ariza-onarim','Arıza ve Onarım','Su gelmemesi, sızıntı, pompa ve tank sorunlarında yerinde tespit ve onarım.')}
+    </div>
+  </div>
+</section>"""
 
 def adimlar():
-    return '''      <h3>Servis nasıl işler?</h3>
-      <ol class="svc-steps">
-        <li><strong>Randevu</strong><span>Bizi arayın ya da aşağıdaki formu doldurun, size uygun gün ve saati birlikte belirleyelim.</span></li>
-        <li><strong>Yerinde kontrol</strong><span>Teknisyenimiz adresinize gelir, cihazı inceler ve yapılacak işlemi size anlatır.</span></li>
-        <li><strong>Servis</strong><span>Onayınızla işlemi tamamlar, cihazı test ederek teslim ederiz.</span></li>
-        <li><strong>Takip</strong><span>Bir sonraki bakım ve filtre değişim zamanını kayda alır, zamanı geldiğinde hatırlatırız.</span></li>
-      </ol>'''
+    return """<section class="bg-section">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Nasıl Çalışıyoruz</span><h2>4 adımda servis</h2></div>
+    <div class="bg-steps">
+      <div class="bg-step"><b>Randevu</b><span>Bizi arayın ya da formu doldurun, size uygun gün ve saati birlikte belirleyelim.</span></div>
+      <div class="bg-step"><b>Yerinde kontrol</b><span>Teknisyenimiz adresinize gelir, cihazı inceler ve yapılacak işlemi size anlatır.</span></div>
+      <div class="bg-step"><b>Servis</b><span>Onayınızla işlemi tamamlar, cihazı test ederek teslim ederiz.</span></div>
+      <div class="bg-step"><b>Takip</b><span>Bir sonraki bakım ve filtre değişim zamanını kayda alır, zamanı geldiğinde hatırlatırız.</span></div>
+    </div>
+  </div>
+</section>"""
 
-def form(ilce, mah, sayfa_adi):
+def band(yer):
+    return f"""<section class="bg-section" style="padding-top:0;">
+  <div class="container">
+    <div class="bg-band">
+      <div><h3>{e(yer)} su arıtma servisine mi ihtiyacınız var?</h3><p>Hemen arayın, size uygun gün ve saati birlikte belirleyelim.</p></div>
+      <a href="{TEL_LINK}" class="tel">{SV['tel']}{TEL}</a>
+    </div>
+  </div>
+</section>"""
+
+def sss_form(sss, ilce, mah, sayfa_adi):
+    sh = '\n'.join(f'        <details><summary>{e(q)}</summary><p>{e(c)}</p></details>' for q,c in sss)
     gizli = f'<input type="hidden" name="mahalle" value="{e(mah)}">' if mah else ''
-    return f'''      <h3 id="randevu">Randevu talebi oluşturun</h3>
-      <form class="form form-rect" action="{FORM}" method="POST">
-        <input type="hidden" name="_subject" value="Yeni Randevu Talebi - Filtre Bakım ve Onarım ({e(sayfa_adi)})">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="{SITE}/tesekkurler">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="il" value="İstanbul">{gizli}
-        <label>Ad Soyad</label>
-        <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
-        <label>Telefon</label>
-        <input type="tel" name="telefon" placeholder="05XX XXX XX XX" inputmode="tel" pattern="[0-9 ()+\\-]{{10,17}}" title="Lütfen geçerli bir telefon numarası girin (örn. 0532 123 45 67)" required>
-        <label>İlçe</label>
-        <input type="text" name="ilce" value="{e(ilce)}" required>
-        <label>Mesajınız</label>
-        <textarea name="mesaj" placeholder="Talebinizi kısaca yazın"></textarea>
-        <label class="kvkk-row">
-          <input type="checkbox" required style="width:auto;">
-          <span><a href="/kvkk" style="color:var(--teal);font-weight:600;">KVKK Aydınlatma Metni</a>'ni okudum ve bilgilendirildim.</span>
-        </label>
-        <button type="submit" class="btn btn-primary" style="justify-content:center;">Randevu Talebi Gönder</button>
-      </form>'''
-
-def cta():
-    return f'''      <div class="svc-cta">
-        <a href="{TEL_LINK}" class="btn btn-primary">Hemen Ara: {TEL}</a>
-        <a href="#randevu" class="btn btn-outline">Randevu Oluştur</a>
-      </div>'''
+    ilce_alan = f'<input type="text" name="ilce" value="{e(ilce)}" placeholder="İlçeniz" required>'
+    return f"""<section class="bg-section alt" id="randevu">
+  <div class="container">
+    <div class="bg-two">
+      <div>
+        <div class="section-head" style="margin-bottom:26px;"><span class="kicker">Merak Edilenler</span><h2>Sıkça sorulan sorular</h2></div>
+        <div class="svc-faq">
+{sh}
+        </div>
+      </div>
+      <div class="bg-formcard">
+        <h3>Online randevu talebi</h3>
+        <p>Formu doldurun, ekibimiz sizi arayarak uygun gün ve saati belirlesin.</p>
+        <form class="form" action="{FORM}" method="POST">
+          <input type="hidden" name="_subject" value="Yeni Randevu Talebi - Filtre Bakım ve Onarım ({e(sayfa_adi)})">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="{SITE}/tesekkurler">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="il" value="İstanbul">{gizli}
+          <label>Ad Soyad</label>
+          <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
+          <label>Telefon</label>
+          <input type="tel" name="telefon" placeholder="05XX XXX XX XX" inputmode="tel" pattern="[0-9 ()+\\-]{{10,17}}" title="Lütfen geçerli bir telefon numarası girin (örn. 0532 123 45 67)" required>
+          <label>İlçe</label>
+          {ilce_alan}
+          <label>Mesajınız</label>
+          <textarea name="mesaj" placeholder="Talebinizi kısaca yazın"></textarea>
+          <label class="kvkk-row">
+            <input type="checkbox" required style="width:auto;">
+            <span><a href="/kvkk" style="color:var(--teal);font-weight:600;">KVKK Aydınlatma Metni</a>'ni okudum ve bilgilendirildim.</span>
+          </label>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;">Randevu Talebi Gönder</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>"""
 
 GORSELLER = ['servis-1-klasor-kontrol.jpg','servis-2-mavi-led-tezgah.jpg','servis-4-filtre-degisim.jpg','servis-5-basinc-olcum.jpg','servis-6-duvar-montaj.jpg','servis-7-vana-baglanti.jpg','servis-8-ada-tezgah.jpg']
 def gorsel(k):
     i = int(hashlib.md5(k.encode()).hexdigest(),16) % len(GORSELLER)
-    return GORSELLER[i], GORSELLER[(i+3) % len(GORSELLER)]
+    return GORSELLER[i], GORSELLER[(i+3) % len(GORSELLER)], GORSELLER[(i+5) % len(GORSELLER)]
 
 ilce_yol = lambda i: f'/istanbul/{slug(i)}-su-aritma'
 mah_yol = lambda i,m: f'/istanbul/{slug(i)}/{slug(mah_ad(m))}-su-aritma'
@@ -188,24 +237,81 @@ def yaz(yol, icerik):
     p = os.path.join(KOK, yol.lstrip('/') + '.html'); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p,'w',encoding='utf-8').write(icerik); yazilan += 1; sitemap.append(yol)
 
+def kart(u, ad, alt, avrupa, ara=''):
+    return f'<a href="{u}" class="bg-card{" avrupa" if avrupa else ""}" data-ara="{e(ara)}"><div class="pin">{SV["pin"]}</div><div><b>{e(ad)}</b><small>{e(alt)}</small></div><span class="ok">{SV["ok"]}</span></a>'
+
+FILTRE_JS = """<script>
+(function(){
+  var f=document.getElementById('bgFiltre'); if(!f) return;
+  var tr=function(s){return (s||'').toLocaleLowerCase('tr');};
+  f.addEventListener('input',function(){ var q=tr(f.value.trim());
+    document.querySelectorAll('#bgListe .bg-card').forEach(function(c){ c.hidden = q && tr(c.getAttribute('data-ara')).indexOf(q)<0; }); });
+})();
+</script>"""
+
+def tanit(paragraflar, img, maddeler):
+    ps = ''.join(f'<p>{e(x)}</p>' for x in paragraflar)
+    ck = ''.join(f'<div>{SV["tik"]}{e(x)}</div>' for x in maddeler)
+    return f"""<section class="bg-section">
+  <div class="container">
+    <div class="bg-intro">
+      <div>{ps}<div class="bg-checks">{ck}</div></div>
+      <div class="bg-img"><img src="/assets/ai/{img}" alt="Su arıtma servisi" loading="lazy"></div>
+    </div>
+  </div>
+</section>"""
+
+MADDELER = ['Randevulu servis','Yerinde tespit','Onayınız olmadan işlem yok','Garantili parça ve işçilik']
+
 # ---------- İstanbul ana sayfası ----------
 def istanbul_sayfasi():
     yol = '/istanbul'
-    blok = []
-    for yaka, ad in ((ANADOLU,'Anadolu Yakası'),(None,'Avrupa Yakası')):
-        ilceler = sorted([i for i in VERI if (i in ANADOLU) == (yaka is not None)], key=lambda x: slug(x))
-        linkler = '\n'.join(f'        <a href="{ilce_yol(i)}">{e(i)} →</a>' for i in ilceler)
-        blok.append(f'      <h3>{ad}</h3>\n      <div class="svc-others">\n{linkler}\n      </div>')
-    aciklama = 'İstanbul\'un 39 ilçesinde ev tipi su arıtma cihazı filtre değişimi, periyodik bakım, montaj ve arıza onarımı. Randevu: ' + TEL + '.'
-    govde = f'''      <p>İstanbul'un Anadolu ve Avrupa yakasındaki 39 ilçede, ev tipi su arıtma cihazları için filtre değişimi, periyodik bakım, montaj ve arıza onarımı hizmeti veriyoruz. Aşağıdan ilçenizi seçerek o bölgedeki mahallelerimizi görebilir ve randevu talebi oluşturabilirsiniz.</p>
-{cta()}
-''' + '\n'.join(blok) + f'''
-{hizmet_listesi("İstanbul genelinde")}
+    toplam = sum(len(v) for v in VERI.values())
+    ilceler = sorted(VERI, key=lambda x: slug(x))
+    kartlar = '\n'.join('      ' + kart(ilce_yol(i), i, f'{len(VERI[i])} mahalle', i not in ANADOLU, i).replace('<a ', f'<a data-yaka="{"anadolu" if i in ANADOLU else "avrupa"}" ',1) for i in ilceler)
+    arama = [{'a': mah_ad(m), 'i': i, 'u': mah_yol(i,m)} for i in ilceler for m in VERI[i]] + [{'a': i, 'i': 'İlçe', 'u': ilce_yol(i)} for i in ilceler]
+    aciklama = f"İstanbul'un 39 ilçesi ve {toplam} mahallesinde ev tipi su arıtma cihazı filtre değişimi, periyodik bakım, montaj ve arıza onarımı. Randevu: {TEL}."
+    ust_ek = f"""<div class="container"><div class="bg-search">{SV['ara']}<input id="bgAra" type="search" placeholder="İlçenizi veya mahallenizi yazın… (örn. Kadıköy, Caferağa)" autocomplete="off" aria-label="İlçe veya mahalle ara"><div class="bg-results" id="bgSonuc"></div></div></div>"""
+    govde = f"""<section class="bg-section">
+  <div class="container">
+    <div class="bg-head">
+      <div class="section-head"><span class="kicker">Hizmet Bölgelerimiz</span><h2>İstanbul'un tüm ilçelerindeyiz</h2><p>İlçenizi seçin; o ilçedeki mahallelerimizi görün ve randevu talebi oluşturun.</p></div>
+      <div class="bg-tabs" id="bgSekme"><button class="on" data-y="">Tümü (39)</button><button data-y="anadolu">Anadolu ({len([i for i in VERI if i in ANADOLU])})</button><button data-y="avrupa">Avrupa ({len([i for i in VERI if i not in ANADOLU])})</button></div>
+    </div>
+    <div class="bg-grid" id="bgListe">
+{kartlar}
+    </div>
+  </div>
+</section>
+{hizmetler("İstanbul genelinde su arıtma hizmetleri", "Hangi ilçede olursanız olun, ev tipi su arıtma cihazınız için ihtiyacınız olan her hizmeti randevulu olarak sunuyoruz.")}
 {adimlar()}
-{form('', '', 'İstanbul')}'''
+{band("İstanbul'da")}
+{sss_form([("Hangi ilçelerde hizmet veriyorsunuz?", f"İstanbul'un Anadolu ve Avrupa yakasındaki 39 ilçenin tamamında, toplam {toplam} mahallede randevulu servis veriyoruz."), ("Randevu için ne yapmalıyım?", f"Bizi {TEL} numarasından arayabilir ya da bu sayfadaki formu doldurabilirsiniz. Ekibimiz size dönüş yaparak uygun gün ve saati belirler."), ("Her marka su arıtma cihazına bakıyor musunuz?", "Ev tipi su arıtma cihazlarının yaygın modellerinde bakım, filtre değişimi ve onarım yapıyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli.")], '', '', 'İstanbul')}
+<script>
+(function(){{
+  var V={json.dumps(arama, ensure_ascii=False, separators=(',',':'))};
+  var tr=function(s){{return (s||'').toLocaleLowerCase('tr');}};
+  var g=document.getElementById('bgAra'), r=document.getElementById('bgSonuc'), sel=-1;
+  function ciz(){{ var q=tr(g.value.trim()); sel=-1; if(q.length<2){{r.classList.remove('open');r.innerHTML='';return;}}
+    var b=V.filter(function(x){{return tr(x.a).indexOf(q)>=0;}}).sort(function(a,b){{return (tr(a.a).indexOf(q)===0?0:1)-(tr(b.a).indexOf(q)===0?0:1);}}).slice(0,40);
+    r.innerHTML = b.length ? b.map(function(x){{return '<a href="'+x.u+'">'+x.a+'<span>'+x.i+'</span></a>';}}).join('') : '<div class="bos">Sonuç bulunamadı. Bizi arayın: {TEL}</div>';
+    r.classList.add('open'); }}
+  g.addEventListener('input',ciz);
+  g.addEventListener('keydown',function(ev){{ var l=r.querySelectorAll('a'); if(!l.length) return;
+    if(ev.key==='ArrowDown'){{sel=Math.min(sel+1,l.length-1);}} else if(ev.key==='ArrowUp'){{sel=Math.max(sel-1,0);}} else if(ev.key==='Enter'){{ location.href=l[Math.max(sel,0)].href; return; }} else return;
+    ev.preventDefault(); l.forEach(function(a,i){{a.classList.toggle('sel',i===sel);}}); }});
+  document.addEventListener('click',function(ev){{ if(!ev.target.closest('.bg-search')) r.classList.remove('open'); }});
+  document.querySelectorAll('#bgSekme button').forEach(function(b){{ b.addEventListener('click',function(){{
+    document.querySelectorAll('#bgSekme button').forEach(function(x){{x.classList.toggle('on',x===b);}});
+    var y=b.getAttribute('data-y'); document.querySelectorAll('#bgListe .bg-card').forEach(function(c){{ c.hidden = y && c.getAttribute('data-yaka')!==y; }}); }}); }});
+}})();
+</script>"""
     crumbs = [('Ana Sayfa','/'),('İstanbul Hizmet Bölgeleri',None)]
-    yaz(yol, sayfa('İstanbul Su Arıtma Servisi – 39 İlçe | Filtre Bakım ve Onarım Servisi', aciklama, yol, 'İstanbul Su Arıtma Servisi', crumbs, govde,
-        ld('İstanbul Su Arıtma Servisi', aciklama, yol, 'İstanbul', crumbs, None), gorsel('istanbul')))
+    yaz(yol, sayfa('İstanbul Su Arıtma Servisi – 39 İlçe | Filtre Bakım ve Onarım Servisi', aciklama, yol,
+        'İstanbul <em>Su Arıtma Servisi</em>', 'İstanbul Su Arıtma Servisi', 'İstanbul geneli',
+        'Anadolu ve Avrupa yakasında filtre değişimi, periyodik bakım, montaj ve arıza onarımı. İlçenizi seçin, randevunuzu oluşturun.',
+        [('39','İlçe'),(str(toplam),'Mahalle'),('Randevulu','Yerinde servis')], crumbs, govde,
+        ld('İstanbul Su Arıtma Servisi', aciklama, yol, 'İstanbul', crumbs, None), gorsel('istanbul'), ust_ek))
 
 # ---------- İlçe sayfaları ----------
 GIRIS_ILCE = [
@@ -216,37 +322,49 @@ GIRIS_ILCE = [
 def ilce_sayfasi(ilce, mahalleler):
     yol, loc = ilce_yol(ilce), bulunma(ilce)
     yaka = 'Anadolu Yakası' if ilce in ANADOLU else 'Avrupa Yakası'
+    av = ilce not in ANADOLU
     ms = sorted(mahalleler, key=lambda m: slug(m))
-    mlink = '\n'.join(f'        <a href="{mah_yol(ilce,m)}">{e(mah_ad(m))}</a>' for m in ms)
-    komsu = '\n'.join(f'        <a href="{ilce_yol(k)}">{e(k)} Su Arıtma Servisi →</a>' for k in KOMSU.get(ilce,[]) if k in VERI)
+    kartlar = '\n'.join('      ' + kart(mah_yol(ilce,m), mah_ad(m), ilce, av, mah_ad(m)) for m in ms)
+    komsu = '\n'.join(f'        <a href="{ilce_yol(k)}">{SV["pin"]}{e(k)}</a>' for k in KOMSU.get(ilce,[]) if k in VERI)
     giris = sec(ilce, GIRIS_ILCE).format(ilce=ilce, loc=loc)
+    g = gorsel(ilce)
     sss = [(f"{loc} hangi mahallelere hizmet veriyorsunuz?", f"{ilce} ilçesindeki {len(ms)} mahallenin tamamına randevulu servis veriyoruz. Mahallenizi bu sayfadaki listeden seçebilirsiniz."),
            (f"{loc} filtre değişimi için nasıl randevu alırım?", f"Bizi {TEL} numarasından arayabilir ya da bu sayfadaki formu doldurabilirsiniz. Ekibimiz size dönüş yaparak uygun gün ve saati belirler."),
-           ("Her marka su arıtma cihazına bakıyor musunuz?", "Ev tipi su arıtma cihazlarının yaygın modellerinde bakım, filtre değişimi ve onarım yapıyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli.")]
-    sss_html = '\n'.join(f'        <details><summary>{e(q)}</summary><p>{e(c)}</p></details>' for q,c in sss)
+           ("Her marka su arıtma cihazına bakıyor musunuz?", "Ev tipi su arıtma cihazlarının yaygın modellerinde bakım, filtre değişimi ve onarım yapıyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli."),
+           ("Onarıma başlamadan fiyat söylüyor musunuz?", "Evet. Teknisyenimiz cihazı inceledikten sonra yapılacak işlemi ve ücretini size söyler. İşlem ancak onayınızla yapılır.")]
     aciklama = f'{loc} su arıtma filtre değişimi, bakım, montaj ve arıza onarımı. {ilce} ({yaka}) {len(ms)} mahallede randevulu servis. Hemen arayın: {TEL}.'
-    govde = f'''      <p>{e(giris)}</p>
-      <p>{e(ilce)}, İstanbul'un {yaka} ilçelerinden biridir. Bu sayfada {e(bulunma(ilce))} hizmet verdiğimiz {len(ms)} mahallenin listesini bulabilir, kendi mahallenize ait sayfadan randevu talebi oluşturabilirsiniz.</p>
-{cta()}
-{hizmet_listesi(loc)}
-      <h3>{e(ilce)} mahalleleri</h3>
-      <div class="svc-others">
-{mlink}
-      </div>
+    govde = tanit([giris, f"{ilce}, İstanbul'un {yaka} ilçelerinden biridir. Aşağıdaki listeden mahallenizi seçerek size özel sayfadan randevu talebi oluşturabilirsiniz."], g[2], MADDELER) + f"""
+<section class="bg-section alt">
+  <div class="container">
+    <div class="bg-head">
+      <div class="section-head"><span class="kicker">{e(ilce)} Mahalleleri</span><h2>{len(ms)} mahallede hizmetinizdeyiz</h2></div>
+      <input id="bgFiltre" class="bg-filter" type="search" placeholder="Mahallenizi arayın…" aria-label="Mahalle ara">
+    </div>
+    <div class="bg-grid mah" id="bgListe">
+{kartlar}
+    </div>
+  </div>
+</section>
+{hizmetler(loc + " su arıtma hizmetleri", "Filtre değişiminden arıza onarımına kadar ihtiyacınız olan her hizmet için randevu oluşturabilirsiniz.")}
 {adimlar()}
-      <h3>Sıkça sorulan sorular</h3>
-      <div class="svc-faq">
-{sss_html}
-      </div>
-      <h3>Yakın ilçeler</h3>
-      <div class="svc-others">
+{band(loc)}
+{sss_form(sss, ilce, '', ilce)}
+<section class="bg-section">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:22px;"><span class="kicker">Yakın İlçeler</span><h2>Komşu ilçelerde de hizmetinizdeyiz</h2></div>
+    <div class="bg-chips">
 {komsu}
-        <a href="/istanbul">Tüm İstanbul ilçeleri →</a>
-      </div>
-{form(ilce, '', ilce)}'''
+        <a href="/istanbul">{SV["ok"]}Tüm İstanbul ilçeleri</a>
+    </div>
+  </div>
+</section>
+{FILTRE_JS}"""
     crumbs = [('Ana Sayfa','/'),('İstanbul','/istanbul'),(f'{ilce} Su Arıtma Servisi',None)]
     yaz(yol, sayfa(f'{ilce} Su Arıtma Servisi – Filtre Değişimi ve Bakım | Filtre Bakım ve Onarım Servisi', aciklama, yol,
-        f'{ilce} Su Arıtma Servisi', crumbs, govde, ld(f'{ilce} Su Arıtma Servisi', aciklama, yol, f'{ilce}, İstanbul', crumbs, sss), gorsel(ilce)))
+        f'{e(ilce)} <em>Su Arıtma Servisi</em>', f'{ilce} Su Arıtma Servisi', f'{yaka} · İstanbul',
+        f'{loc} filtre değişimi, periyodik bakım, montaj ve arıza onarımı. Teknisyenimiz randevu saatinde adresinize gelir.',
+        [(str(len(ms)),'Mahalle'),('4','Hizmet'),('Randevulu','Yerinde servis')], crumbs, govde,
+        ld(f'{ilce} Su Arıtma Servisi', aciklama, yol, f'{ilce}, İstanbul', crumbs, sss), g))
 
 # ---------- Mahalle sayfaları ----------
 GIRIS_MAH = [
@@ -255,42 +373,58 @@ GIRIS_MAH = [
  '{mahloc} su arıtma cihazınızın sağlıklı ve verimli çalışması için düzenli filtre değişimi ve bakım şarttır. Teknisyenimiz cihazınızı kontrol eder, zamanı gelen filtreleri değiştirir ve cihazı test ederek teslim eder.',
  '{mahloc} kullandığınız su arıtma cihazının filtre değişimi, bakımı veya arızası için tek yapmanız gereken bizi aramak ya da formu doldurmak. Size uygun gün ve saati birlikte belirliyoruz.',
 ]
+IKINCI_MAH = [
+ 'Değişim zamanı geçmiş filtreler suyun tadını ve akışını bozar, cihazın diğer parçalarını da yorar. Düzenli bakım, küçük sorunların büyümeden fark edilmesini sağlar.',
+ 'Teknisyenimiz yapılacak işlemi ve ücretini önceden size söyler; işlem ancak onayınızla yapılır. Servis sonrası bir sonraki bakım zamanını kayda alır, zamanı gelince hatırlatırız.',
+ 'Yeni aldığınız cihazın montajı, taşınma sonrası yeniden kurulum ya da sızıntı gibi arızalar için de randevu oluşturabilirsiniz.',
+]
 SSS_MAH = [
  [('{mahloc} filtre değişimi yapıyor musunuz?', 'Evet. {ilce} {mah} adresinize randevulu olarak gelip su arıtma cihazınızın filtrelerini yerinde değiştiriyoruz.'),
-  ('Randevu için ne yapmalıyım?', 'Bizi {tel} numarasından arayabilir ya da bu sayfadaki formu doldurabilirsiniz. Ekibimiz size dönüş yaparak uygun gün ve saati belirler.')],
+  ('Randevu için ne yapmalıyım?', 'Bizi {tel} numarasından arayabilir ya da bu sayfadaki formu doldurabilirsiniz. Ekibimiz size dönüş yaparak uygun gün ve saati belirler.'),
+  ('Bakım ile filtre değişimi aynı şey mi?', 'Hayır. Filtre değişimi bakımın bir parçasıdır. Periyodik bakımda filtrelerin yanında basınç, akış, tank, bağlantılar ve hijyen de kontrol edilir.')],
  [('{mahloc} su arıtma cihazı montajı yapılıyor mu?', 'Evet. Yeni aldığınız ya da taşınırken söktürdüğünüz cihazın {mah} adresinizde kurulumunu yapıyoruz.'),
-  ('Onarıma başlamadan fiyat söylüyor musunuz?', 'Evet. Teknisyenimiz arızayı tespit ettikten sonra yapılacak işlemi ve ücretini size söyler. İşlem ancak onayınızla yapılır.')],
+  ('Onarıma başlamadan fiyat söylüyor musunuz?', 'Evet. Teknisyenimiz arızayı tespit ettikten sonra yapılacak işlemi ve ücretini size söyler. İşlem ancak onayınızla yapılır.'),
+  ('Filtreler ne sıklıkla değiştirilmeli?', 'Değişim aralığı cihazın modeline, şebeke suyunun durumuna ve kullanım miktarına göre değişir. Teknisyenimiz cihazınızı inceleyip size uygun takvimi söyler.')],
  [('{mahloc} arızalı su arıtma cihazına bakıyor musunuz?', 'Evet. Su gelmemesi, sızıntı, pompanın durmadan çalışması gibi arızalarda teknisyenimiz {mah} adresinize gelerek sorunu yerinde tespit eder.'),
-  ('Bakım için evde bulunmam gerekiyor mu?', 'Evet, teknisyenimizin cihaza ulaşabilmesi için randevu saatinde adreste birinin bulunması gerekir.')],
+  ('Bakım için evde bulunmam gerekiyor mu?', 'Evet, teknisyenimizin cihaza ulaşabilmesi için randevu saatinde adreste birinin bulunması gerekir.'),
+  ('Her marka cihaza bakıyor musunuz?', 'Ev tipi su arıtma cihazlarının yaygın modellerinde hizmet veriyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli.')],
 ]
 def mahalle_sayfasi(ilce, mahalleler, m):
     yol, mah = mah_yol(ilce, m), mah_ad(m)
     mahloc = mah + "'nde"
+    av = ilce not in ANADOLU
+    yaka = 'Anadolu Yakası' if ilce in ANADOLU else 'Avrupa Yakası'
     ms = sorted(mahalleler, key=lambda x: slug(x)); i = ms.index(m)
     diger = [ms[(i+k) % len(ms)] for k in range(1, min(len(ms), 13))]
-    dlink = '\n'.join(f'        <a href="{mah_yol(ilce,x)}">{e(mah_ad(x))}</a>' for x in diger)
+    dkart = '\n'.join('      ' + kart(mah_yol(ilce,x), mah_ad(x), ilce, av) for x in diger)
     v = dict(ilce=ilce, mah=mah, mahloc=mahloc, tel=TEL)
     giris = sec(ilce+m, GIRIS_MAH).format(**v)
+    ikinci = sec(m+ilce+'2', IKINCI_MAH)
     sss = [(q.format(**v), c.format(**v)) for q,c in sec(m+ilce+'s', SSS_MAH)]
-    sss_html = '\n'.join(f'        <details><summary>{e(q)}</summary><p>{e(c)}</p></details>' for q,c in sss)
+    g = gorsel(ilce+m)
     aciklama = f'{ilce} {mah} su arıtma filtre değişimi, bakım, montaj ve arıza onarımı. Randevulu servis, hemen arayın: {TEL}.'
-    govde = f'''      <p>{e(giris)}</p>
-{cta()}
-{hizmet_listesi(mahloc)}
+    govde = tanit([giris, ikinci], g[2], MADDELER) + f"""
+{hizmetler(mahloc + " verdiğimiz hizmetler", "İhtiyacınıza uygun hizmeti seçin, randevunuzu oluşturalım.")}
 {adimlar()}
-      <h3>Sıkça sorulan sorular</h3>
-      <div class="svc-faq">
-{sss_html}
-      </div>
-      <h3>{e(ilce)} ilçesindeki diğer mahalleler</h3>
-      <div class="svc-others">
-{dlink}
-        <a href="{ilce_yol(ilce)}">Tüm {e(ilce)} mahalleleri →</a>
-      </div>
-{form(ilce, mah, ilce + ' / ' + mah)}'''
+{band(mahloc)}
+{sss_form(sss, ilce, mah, ilce + ' / ' + mah)}
+<section class="bg-section">
+  <div class="container">
+    <div class="bg-head">
+      <div class="section-head"><span class="kicker">{e(ilce)}</span><h2>{e(ilce)} ilçesindeki diğer mahalleler</h2></div>
+      <a href="{ilce_yol(ilce)}" class="btn btn-outline">Tüm {e(ilce)} mahalleleri →</a>
+    </div>
+    <div class="bg-grid mah">
+{dkart}
+    </div>
+  </div>
+</section>"""
     crumbs = [('Ana Sayfa','/'),('İstanbul','/istanbul'),(ilce, ilce_yol(ilce)),(mah,None)]
     yaz(yol, sayfa(f'{mah} Su Arıtma Servisi, {ilce} – Filtre Değişimi | Filtre Bakım ve Onarım Servisi', aciklama, yol,
-        f'{mah} Su Arıtma Servisi', crumbs, govde, ld(f'{ilce} {mah} Su Arıtma Servisi', aciklama, yol, f'{mah}, {ilce}, İstanbul', crumbs, sss), gorsel(ilce+m)))
+        f'{e(mah)} <em>Su Arıtma Servisi</em>', f'{mah} Su Arıtma Servisi', f'{ilce} · {yaka}',
+        f'{ilce} {mah} adresinizde filtre değişimi, periyodik bakım, montaj ve arıza onarımı. Randevu saatinde teknisyenimiz kapınızda.',
+        [(ilce,'İlçe'),('4','Hizmet'),('Randevulu','Yerinde servis')], crumbs, govde,
+        ld(f'{ilce} {mah} Su Arıtma Servisi', aciklama, yol, f'{mah}, {ilce}, İstanbul', crumbs, sss), g))
 
 istanbul_sayfasi()
 for ilce, ms in VERI.items():

@@ -87,6 +87,14 @@
       "@type": "Answer",
       "text": "Ev tipi su arıtma cihazlarının yaygın modellerinde bakım, filtre değişimi ve onarım yapıyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Onarıma başlamadan fiyat söylüyor musunuz?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Evet. Teknisyenimiz cihazı inceledikten sonra yapılacak işlemi ve ücretini size söyler. İşlem ancak onayınızla yapılır."
+     }
     }
    ]
   }
@@ -94,6 +102,7 @@
 }
 </script>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/bolge.css">
 </head>
 <body>
 
@@ -117,116 +126,170 @@
   </div>
 </header>
 
-<section class="page-banner">
+<section class="page-banner bg-banner">
   <div class="banner-bg-slides">
     <img src="/assets/ai/servis-8-ada-tezgah.jpg" class="active" alt="Üsküdar Su Arıtma Servisi">
     <img src="/assets/ai/servis-4-filtre-degisim.jpg" alt="Üsküdar Su Arıtma Servisi">
   </div>
   <div class="banner-overlay"></div>
+  <svg class="hero-rings" viewBox="0 0 200 200" style="right:-100px;top:-70px;width:380px;height:380px;">
+    <circle cx="100" cy="100" r="95" fill="none" stroke="#4FE0D4" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="72" fill="none" stroke="#4FE0D4" stroke-opacity="0.2" stroke-width="1.5"/>
+  </svg>
   <div class="container">
-    <h1>Üsküdar Su Arıtma Servisi</h1>
+    <span class="bg-kicker"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Anadolu Yakası · İstanbul</span>
+    <h1>Üsküdar <em>Su Arıtma Servisi</em></h1>
+    <p class="bg-lead">Üsküdar&#x27;da filtre değişimi, periyodik bakım, montaj ve arıza onarımı. Teknisyenimiz randevu saatinde adresinize gelir.</p>
+    <div class="bg-cta">
+      <a href="tel:08503078834" class="btn btn-primary">📞 0850 307 88 34</a>
+      <a href="#randevu" class="btn btn-ghost">Online Randevu Al</a>
+    </div>
+    <div class="bg-stats"><div class="bg-stat"><b>33</b><span>Mahalle</span></div><div class="bg-stat"><b>4</b><span>Hizmet</span></div><div class="bg-stat"><b>Randevulu</b><span>Yerinde servis</span></div></div>
     <div class="crumb"><a href="/">Ana Sayfa</a><span>/</span><a href="/istanbul">İstanbul</a><span>/</span><span>Üsküdar Su Arıtma Servisi</span></div>
   </div>
 </section>
 
-<section class="section">
+<section class="bg-section">
   <div class="container">
-    <div class="rich-content">
-      <p>Üsküdar ilçesinde su arıtma cihazınızın verimli ve sağlıklı çalışması için düzenli filtre değişimi ve bakım hizmeti veriyoruz. Arıza durumunda da teknisyenimiz adresinize gelerek sorunu yerinde tespit eder.</p>
-      <p>Üsküdar, İstanbul'un Anadolu Yakası ilçelerinden biridir. Bu sayfada Üsküdar&#x27;da hizmet verdiğimiz 33 mahallenin listesini bulabilir, kendi mahallenize ait sayfadan randevu talebi oluşturabilirsiniz.</p>
-      <div class="svc-cta">
-        <a href="tel:08503078834" class="btn btn-primary">Hemen Ara: 0850 307 88 34</a>
-        <a href="#randevu" class="btn btn-outline">Randevu Oluştur</a>
-      </div>
-      <h3>Üsküdar&#x27;da verdiğimiz hizmetler</h3>
-      <ul class="svc-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/filtre-degisimi" class="card-link"><strong>Filtre değişimi</strong></a> – ön filtre, karbon filtre ve membran değişimi</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/su-aritma-bakimi" class="card-link"><strong>Periyodik bakım</strong></a> – basınç, akış, tank ve hijyen kontrolü</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/cihaz-montaji" class="card-link"><strong>Cihaz montajı</strong></a> – tezgah altı ve tezgah üstü kurulum, taşınma montajı</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/ariza-onarim" class="card-link"><strong>Arıza ve onarım</strong></a> – su gelmemesi, sızıntı, pompa ve tank sorunları</span></li>
-      </ul>
-      <h3>Üsküdar mahalleleri</h3>
-      <div class="svc-others">
-        <a href="/istanbul/uskudar/acibadem-mahallesi-su-aritma">Acıbadem Mahallesi</a>
-        <a href="/istanbul/uskudar/ahmediye-mahallesi-su-aritma">Ahmediye Mahallesi</a>
-        <a href="/istanbul/uskudar/altunizade-mahallesi-su-aritma">Altunizade Mahallesi</a>
-        <a href="/istanbul/uskudar/aziz-mahmut-hudayi-mahallesi-su-aritma">Aziz Mahmut Hüdayi Mahallesi</a>
-        <a href="/istanbul/uskudar/bahcelievler-mahallesi-su-aritma">Bahçelievler Mahallesi</a>
-        <a href="/istanbul/uskudar/barbaros-mahallesi-su-aritma">Barbaros Mahallesi</a>
-        <a href="/istanbul/uskudar/beylerbeyi-mahallesi-su-aritma">Beylerbeyi Mahallesi</a>
-        <a href="/istanbul/uskudar/bulgurlu-mahallesi-su-aritma">Bulgurlu Mahallesi</a>
-        <a href="/istanbul/uskudar/burhaniye-mahallesi-su-aritma">Burhaniye Mahallesi</a>
-        <a href="/istanbul/uskudar/cengelkoy-mahallesi-su-aritma">Çengelköy Mahallesi</a>
-        <a href="/istanbul/uskudar/cumhuriyet-mahallesi-su-aritma">Cumhuriyet Mahallesi</a>
-        <a href="/istanbul/uskudar/ferah-mahallesi-su-aritma">Ferah Mahallesi</a>
-        <a href="/istanbul/uskudar/guzeltepe-mahallesi-su-aritma">Güzeltepe Mahallesi</a>
-        <a href="/istanbul/uskudar/icadiye-mahallesi-su-aritma">İcadiye Mahallesi</a>
-        <a href="/istanbul/uskudar/kandilli-mahallesi-su-aritma">Kandilli Mahallesi</a>
-        <a href="/istanbul/uskudar/kirazlitepe-mahallesi-su-aritma">Kirazlıtepe Mahallesi</a>
-        <a href="/istanbul/uskudar/kisikli-mahallesi-su-aritma">Kısıklı Mahallesi</a>
-        <a href="/istanbul/uskudar/kucuk-camlica-mahallesi-su-aritma">Küçük Çamlıca Mahallesi</a>
-        <a href="/istanbul/uskudar/kucuksu-mahallesi-su-aritma">Küçüksu Mahallesi</a>
-        <a href="/istanbul/uskudar/kuleli-mahallesi-su-aritma">Kuleli Mahallesi</a>
-        <a href="/istanbul/uskudar/kupluce-mahallesi-su-aritma">Küplüce Mahallesi</a>
-        <a href="/istanbul/uskudar/kuzguncuk-mahallesi-su-aritma">Kuzguncuk Mahallesi</a>
-        <a href="/istanbul/uskudar/mehmet-akif-ersoy-mahallesi-su-aritma">Mehmet Akif Ersoy Mahallesi</a>
-        <a href="/istanbul/uskudar/mimar-sinan-mahallesi-su-aritma">Mimar Sinan Mahallesi</a>
-        <a href="/istanbul/uskudar/muratreis-mahallesi-su-aritma">Muratreis Mahallesi</a>
-        <a href="/istanbul/uskudar/salacak-mahallesi-su-aritma">Salacak Mahallesi</a>
-        <a href="/istanbul/uskudar/selami-ali-mahallesi-su-aritma">Selami Ali Mahallesi</a>
-        <a href="/istanbul/uskudar/selimiye-mahallesi-su-aritma">Selimiye Mahallesi</a>
-        <a href="/istanbul/uskudar/sultantepe-mahallesi-su-aritma">Sultantepe Mahallesi</a>
-        <a href="/istanbul/uskudar/unalan-mahallesi-su-aritma">Ünalan Mahallesi</a>
-        <a href="/istanbul/uskudar/valide-i-atik-mahallesi-su-aritma">Valide-i Atik Mahallesi</a>
-        <a href="/istanbul/uskudar/yavuzturk-mahallesi-su-aritma">Yavuztürk Mahallesi</a>
-        <a href="/istanbul/uskudar/zeynep-kamil-mahallesi-su-aritma">Zeynep Kamil Mahallesi</a>
-      </div>
-      <h3>Servis nasıl işler?</h3>
-      <ol class="svc-steps">
-        <li><strong>Randevu</strong><span>Bizi arayın ya da aşağıdaki formu doldurun, size uygun gün ve saati birlikte belirleyelim.</span></li>
-        <li><strong>Yerinde kontrol</strong><span>Teknisyenimiz adresinize gelir, cihazı inceler ve yapılacak işlemi size anlatır.</span></li>
-        <li><strong>Servis</strong><span>Onayınızla işlemi tamamlar, cihazı test ederek teslim ederiz.</span></li>
-        <li><strong>Takip</strong><span>Bir sonraki bakım ve filtre değişim zamanını kayda alır, zamanı geldiğinde hatırlatırız.</span></li>
-      </ol>
-      <h3>Sıkça sorulan sorular</h3>
-      <div class="svc-faq">
-        <details><summary>Üsküdar&#x27;da hangi mahallelere hizmet veriyorsunuz?</summary><p>Üsküdar ilçesindeki 33 mahallenin tamamına randevulu servis veriyoruz. Mahallenizi bu sayfadaki listeden seçebilirsiniz.</p></details>
-        <details><summary>Üsküdar&#x27;da filtre değişimi için nasıl randevu alırım?</summary><p>Bizi 0850 307 88 34 numarasından arayabilir ya da bu sayfadaki formu doldurabilirsiniz. Ekibimiz size dönüş yaparak uygun gün ve saati belirler.</p></details>
-        <details><summary>Her marka su arıtma cihazına bakıyor musunuz?</summary><p>Ev tipi su arıtma cihazlarının yaygın modellerinde bakım, filtre değişimi ve onarım yapıyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli.</p></details>
-      </div>
-      <h3>Yakın ilçeler</h3>
-      <div class="svc-others">
-        <a href="/istanbul/kadikoy-su-aritma">Kadıköy Su Arıtma Servisi →</a>
-        <a href="/istanbul/atasehir-su-aritma">Ataşehir Su Arıtma Servisi →</a>
-        <a href="/istanbul/umraniye-su-aritma">Ümraniye Su Arıtma Servisi →</a>
-        <a href="/istanbul/beykoz-su-aritma">Beykoz Su Arıtma Servisi →</a>
-        <a href="/istanbul">Tüm İstanbul ilçeleri →</a>
-      </div>
-      <h3 id="randevu">Randevu talebi oluşturun</h3>
-      <form class="form form-rect" action="https://formsubmit.co/de685ffa2ce98a910329b1fe1a10a7a1" method="POST">
-        <input type="hidden" name="_subject" value="Yeni Randevu Talebi - Filtre Bakım ve Onarım (Üsküdar)">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://filtrebakimveonarim.com/tesekkurler">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="il" value="İstanbul">
-        <label>Ad Soyad</label>
-        <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
-        <label>Telefon</label>
-        <input type="tel" name="telefon" placeholder="05XX XXX XX XX" inputmode="tel" pattern="[0-9 ()+\-]{10,17}" title="Lütfen geçerli bir telefon numarası girin (örn. 0532 123 45 67)" required>
-        <label>İlçe</label>
-        <input type="text" name="ilce" value="Üsküdar" required>
-        <label>Mesajınız</label>
-        <textarea name="mesaj" placeholder="Talebinizi kısaca yazın"></textarea>
-        <label class="kvkk-row">
-          <input type="checkbox" required style="width:auto;">
-          <span><a href="/kvkk" style="color:var(--teal);font-weight:600;">KVKK Aydınlatma Metni</a>'ni okudum ve bilgilendirildim.</span>
-        </label>
-        <button type="submit" class="btn btn-primary" style="justify-content:center;">Randevu Talebi Gönder</button>
-      </form>
+    <div class="bg-intro">
+      <div><p>Üsküdar ilçesinde su arıtma cihazınızın verimli ve sağlıklı çalışması için düzenli filtre değişimi ve bakım hizmeti veriyoruz. Arıza durumunda da teknisyenimiz adresinize gelerek sorunu yerinde tespit eder.</p><p>Üsküdar, İstanbul&#x27;un Anadolu Yakası ilçelerinden biridir. Aşağıdaki listeden mahallenizi seçerek size özel sayfadan randevu talebi oluşturabilirsiniz.</p><div class="bg-checks"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Randevulu servis</div><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Yerinde tespit</div><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Onayınız olmadan işlem yok</div><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Garantili parça ve işçilik</div></div></div>
+      <div class="bg-img"><img src="/assets/ai/servis-6-duvar-montaj.jpg" alt="Su arıtma servisi" loading="lazy"></div>
     </div>
   </div>
 </section>
+<section class="bg-section alt">
+  <div class="container">
+    <div class="bg-head">
+      <div class="section-head"><span class="kicker">Üsküdar Mahalleleri</span><h2>33 mahallede hizmetinizdeyiz</h2></div>
+      <input id="bgFiltre" class="bg-filter" type="search" placeholder="Mahallenizi arayın…" aria-label="Mahalle ara">
+    </div>
+    <div class="bg-grid mah" id="bgListe">
+      <a href="/istanbul/uskudar/acibadem-mahallesi-su-aritma" class="bg-card" data-ara="Acıbadem Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Acıbadem Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/ahmediye-mahallesi-su-aritma" class="bg-card" data-ara="Ahmediye Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Ahmediye Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/altunizade-mahallesi-su-aritma" class="bg-card" data-ara="Altunizade Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Altunizade Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/aziz-mahmut-hudayi-mahallesi-su-aritma" class="bg-card" data-ara="Aziz Mahmut Hüdayi Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Aziz Mahmut Hüdayi Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/bahcelievler-mahallesi-su-aritma" class="bg-card" data-ara="Bahçelievler Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Bahçelievler Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/barbaros-mahallesi-su-aritma" class="bg-card" data-ara="Barbaros Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Barbaros Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/beylerbeyi-mahallesi-su-aritma" class="bg-card" data-ara="Beylerbeyi Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Beylerbeyi Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/bulgurlu-mahallesi-su-aritma" class="bg-card" data-ara="Bulgurlu Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Bulgurlu Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/burhaniye-mahallesi-su-aritma" class="bg-card" data-ara="Burhaniye Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Burhaniye Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/cengelkoy-mahallesi-su-aritma" class="bg-card" data-ara="Çengelköy Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Çengelköy Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/cumhuriyet-mahallesi-su-aritma" class="bg-card" data-ara="Cumhuriyet Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Cumhuriyet Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/ferah-mahallesi-su-aritma" class="bg-card" data-ara="Ferah Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Ferah Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/guzeltepe-mahallesi-su-aritma" class="bg-card" data-ara="Güzeltepe Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Güzeltepe Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/icadiye-mahallesi-su-aritma" class="bg-card" data-ara="İcadiye Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>İcadiye Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/kandilli-mahallesi-su-aritma" class="bg-card" data-ara="Kandilli Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Kandilli Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/kirazlitepe-mahallesi-su-aritma" class="bg-card" data-ara="Kirazlıtepe Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Kirazlıtepe Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/kisikli-mahallesi-su-aritma" class="bg-card" data-ara="Kısıklı Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Kısıklı Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/kucuk-camlica-mahallesi-su-aritma" class="bg-card" data-ara="Küçük Çamlıca Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Küçük Çamlıca Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/kucuksu-mahallesi-su-aritma" class="bg-card" data-ara="Küçüksu Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Küçüksu Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/kuleli-mahallesi-su-aritma" class="bg-card" data-ara="Kuleli Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Kuleli Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/kupluce-mahallesi-su-aritma" class="bg-card" data-ara="Küplüce Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Küplüce Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/kuzguncuk-mahallesi-su-aritma" class="bg-card" data-ara="Kuzguncuk Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Kuzguncuk Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/mehmet-akif-ersoy-mahallesi-su-aritma" class="bg-card" data-ara="Mehmet Akif Ersoy Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Mehmet Akif Ersoy Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/mimar-sinan-mahallesi-su-aritma" class="bg-card" data-ara="Mimar Sinan Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Mimar Sinan Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/muratreis-mahallesi-su-aritma" class="bg-card" data-ara="Muratreis Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Muratreis Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/salacak-mahallesi-su-aritma" class="bg-card" data-ara="Salacak Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Salacak Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/selami-ali-mahallesi-su-aritma" class="bg-card" data-ara="Selami Ali Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Selami Ali Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/selimiye-mahallesi-su-aritma" class="bg-card" data-ara="Selimiye Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Selimiye Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/sultantepe-mahallesi-su-aritma" class="bg-card" data-ara="Sultantepe Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Sultantepe Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/unalan-mahallesi-su-aritma" class="bg-card" data-ara="Ünalan Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Ünalan Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/valide-i-atik-mahallesi-su-aritma" class="bg-card" data-ara="Valide-i Atik Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Valide-i Atik Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/yavuzturk-mahallesi-su-aritma" class="bg-card" data-ara="Yavuztürk Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Yavuztürk Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/uskudar/zeynep-kamil-mahallesi-su-aritma" class="bg-card" data-ara="Zeynep Kamil Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Zeynep Kamil Mahallesi</b><small>Üsküdar</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+<section class="bg-section alt">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Hizmetlerimiz</span><h2>Üsküdar&#x27;da su arıtma hizmetleri</h2><p>Filtre değişiminden arıza onarımına kadar ihtiyacınız olan her hizmet için randevu oluşturabilirsiniz.</p></div>
+    <div class="bg-svc">
+      <a href="/filtre-degisimi" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.85.99 6.57 2.6"/><path d="M21 3v6h-6"/></svg></div><h3>Filtre Değişimi</h3><p>Ön filtre, karbon filtre ve membran değişimi; değişim sonrası akış ve sızdırmazlık testi.</p><span class="more">Detaylı bilgi →</span></a>
+      <a href="/su-aritma-bakimi" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Periyodik Bakım</h3><p>Basınç, akış, tank ve hijyen kontrolü ile cihazınızın verimli çalışmasını sağlarız.</p><span class="more">Detaylı bilgi →</span></a>
+      <a href="/cihaz-montaji" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Cihaz Montajı</h3><p>Tezgah altı ve tezgah üstü kurulum, taşınma sonrası söküm ve yeniden montaj.</p><span class="more">Detaylı bilgi →</span></a>
+      <a href="/ariza-onarim" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><h3>Arıza ve Onarım</h3><p>Su gelmemesi, sızıntı, pompa ve tank sorunlarında yerinde tespit ve onarım.</p><span class="more">Detaylı bilgi →</span></a>
+    </div>
+  </div>
+</section>
+<section class="bg-section">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Nasıl Çalışıyoruz</span><h2>4 adımda servis</h2></div>
+    <div class="bg-steps">
+      <div class="bg-step"><b>Randevu</b><span>Bizi arayın ya da formu doldurun, size uygun gün ve saati birlikte belirleyelim.</span></div>
+      <div class="bg-step"><b>Yerinde kontrol</b><span>Teknisyenimiz adresinize gelir, cihazı inceler ve yapılacak işlemi size anlatır.</span></div>
+      <div class="bg-step"><b>Servis</b><span>Onayınızla işlemi tamamlar, cihazı test ederek teslim ederiz.</span></div>
+      <div class="bg-step"><b>Takip</b><span>Bir sonraki bakım ve filtre değişim zamanını kayda alır, zamanı geldiğinde hatırlatırız.</span></div>
+    </div>
+  </div>
+</section>
+<section class="bg-section" style="padding-top:0;">
+  <div class="container">
+    <div class="bg-band">
+      <div><h3>Üsküdar&#x27;da su arıtma servisine mi ihtiyacınız var?</h3><p>Hemen arayın, size uygun gün ve saati birlikte belirleyelim.</p></div>
+      <a href="tel:08503078834" class="tel"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0850 307 88 34</a>
+    </div>
+  </div>
+</section>
+<section class="bg-section alt" id="randevu">
+  <div class="container">
+    <div class="bg-two">
+      <div>
+        <div class="section-head" style="margin-bottom:26px;"><span class="kicker">Merak Edilenler</span><h2>Sıkça sorulan sorular</h2></div>
+        <div class="svc-faq">
+        <details><summary>Üsküdar&#x27;da hangi mahallelere hizmet veriyorsunuz?</summary><p>Üsküdar ilçesindeki 33 mahallenin tamamına randevulu servis veriyoruz. Mahallenizi bu sayfadaki listeden seçebilirsiniz.</p></details>
+        <details><summary>Üsküdar&#x27;da filtre değişimi için nasıl randevu alırım?</summary><p>Bizi 0850 307 88 34 numarasından arayabilir ya da bu sayfadaki formu doldurabilirsiniz. Ekibimiz size dönüş yaparak uygun gün ve saati belirler.</p></details>
+        <details><summary>Her marka su arıtma cihazına bakıyor musunuz?</summary><p>Ev tipi su arıtma cihazlarının yaygın modellerinde bakım, filtre değişimi ve onarım yapıyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli.</p></details>
+        <details><summary>Onarıma başlamadan fiyat söylüyor musunuz?</summary><p>Evet. Teknisyenimiz cihazı inceledikten sonra yapılacak işlemi ve ücretini size söyler. İşlem ancak onayınızla yapılır.</p></details>
+        </div>
+      </div>
+      <div class="bg-formcard">
+        <h3>Online randevu talebi</h3>
+        <p>Formu doldurun, ekibimiz sizi arayarak uygun gün ve saati belirlesin.</p>
+        <form class="form" action="https://formsubmit.co/de685ffa2ce98a910329b1fe1a10a7a1" method="POST">
+          <input type="hidden" name="_subject" value="Yeni Randevu Talebi - Filtre Bakım ve Onarım (Üsküdar)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://filtrebakimveonarim.com/tesekkurler">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="il" value="İstanbul">
+          <label>Ad Soyad</label>
+          <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
+          <label>Telefon</label>
+          <input type="tel" name="telefon" placeholder="05XX XXX XX XX" inputmode="tel" pattern="[0-9 ()+\-]{10,17}" title="Lütfen geçerli bir telefon numarası girin (örn. 0532 123 45 67)" required>
+          <label>İlçe</label>
+          <input type="text" name="ilce" value="Üsküdar" placeholder="İlçeniz" required>
+          <label>Mesajınız</label>
+          <textarea name="mesaj" placeholder="Talebinizi kısaca yazın"></textarea>
+          <label class="kvkk-row">
+            <input type="checkbox" required style="width:auto;">
+            <span><a href="/kvkk" style="color:var(--teal);font-weight:600;">KVKK Aydınlatma Metni</a>'ni okudum ve bilgilendirildim.</span>
+          </label>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;">Randevu Talebi Gönder</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bg-section">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:22px;"><span class="kicker">Yakın İlçeler</span><h2>Komşu ilçelerde de hizmetinizdeyiz</h2></div>
+    <div class="bg-chips">
+        <a href="/istanbul/kadikoy-su-aritma"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kadıköy</a>
+        <a href="/istanbul/atasehir-su-aritma"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Ataşehir</a>
+        <a href="/istanbul/umraniye-su-aritma"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Ümraniye</a>
+        <a href="/istanbul/beykoz-su-aritma"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Beykoz</a>
+        <a href="/istanbul"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Tüm İstanbul ilçeleri</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('bgFiltre'); if(!f) return;
+  var tr=function(s){return (s||'').toLocaleLowerCase('tr');};
+  f.addEventListener('input',function(){ var q=tr(f.value.trim());
+    document.querySelectorAll('#bgListe .bg-card').forEach(function(c){ c.hidden = q && tr(c.getAttribute('data-ara')).indexOf(q)<0; }); });
+})();
+</script>
 
 <footer>
   <div class="container">

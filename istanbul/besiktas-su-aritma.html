@@ -87,6 +87,14 @@
       "@type": "Answer",
       "text": "Ev tipi su arıtma cihazlarının yaygın modellerinde bakım, filtre değişimi ve onarım yapıyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Onarıma başlamadan fiyat söylüyor musunuz?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Evet. Teknisyenimiz cihazı inceledikten sonra yapılacak işlemi ve ücretini size söyler. İşlem ancak onayınızla yapılır."
+     }
     }
    ]
   }
@@ -94,6 +102,7 @@
 }
 </script>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/bolge.css">
 </head>
 <body>
 
@@ -117,106 +126,160 @@
   </div>
 </header>
 
-<section class="page-banner">
+<section class="page-banner bg-banner">
   <div class="banner-bg-slides">
     <img src="/assets/ai/servis-6-duvar-montaj.jpg" class="active" alt="Beşiktaş Su Arıtma Servisi">
     <img src="/assets/ai/servis-1-klasor-kontrol.jpg" alt="Beşiktaş Su Arıtma Servisi">
   </div>
   <div class="banner-overlay"></div>
+  <svg class="hero-rings" viewBox="0 0 200 200" style="right:-100px;top:-70px;width:380px;height:380px;">
+    <circle cx="100" cy="100" r="95" fill="none" stroke="#4FE0D4" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="72" fill="none" stroke="#4FE0D4" stroke-opacity="0.2" stroke-width="1.5"/>
+  </svg>
   <div class="container">
-    <h1>Beşiktaş Su Arıtma Servisi</h1>
+    <span class="bg-kicker"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Avrupa Yakası · İstanbul</span>
+    <h1>Beşiktaş <em>Su Arıtma Servisi</em></h1>
+    <p class="bg-lead">Beşiktaş&#x27;ta filtre değişimi, periyodik bakım, montaj ve arıza onarımı. Teknisyenimiz randevu saatinde adresinize gelir.</p>
+    <div class="bg-cta">
+      <a href="tel:08503078834" class="btn btn-primary">📞 0850 307 88 34</a>
+      <a href="#randevu" class="btn btn-ghost">Online Randevu Al</a>
+    </div>
+    <div class="bg-stats"><div class="bg-stat"><b>23</b><span>Mahalle</span></div><div class="bg-stat"><b>4</b><span>Hizmet</span></div><div class="bg-stat"><b>Randevulu</b><span>Yerinde servis</span></div></div>
     <div class="crumb"><a href="/">Ana Sayfa</a><span>/</span><a href="/istanbul">İstanbul</a><span>/</span><span>Beşiktaş Su Arıtma Servisi</span></div>
   </div>
 </section>
 
-<section class="section">
+<section class="bg-section">
   <div class="container">
-    <div class="rich-content">
-      <p>Beşiktaş&#x27;ta su arıtma cihazınızın filtre değişimi, bakımı ya da arızası için randevulu servis hizmeti sunuyoruz. Beşiktaş içindeki tüm mahallelere randevu planlıyoruz.</p>
-      <p>Beşiktaş, İstanbul'un Avrupa Yakası ilçelerinden biridir. Bu sayfada Beşiktaş&#x27;ta hizmet verdiğimiz 23 mahallenin listesini bulabilir, kendi mahallenize ait sayfadan randevu talebi oluşturabilirsiniz.</p>
-      <div class="svc-cta">
-        <a href="tel:08503078834" class="btn btn-primary">Hemen Ara: 0850 307 88 34</a>
-        <a href="#randevu" class="btn btn-outline">Randevu Oluştur</a>
-      </div>
-      <h3>Beşiktaş&#x27;ta verdiğimiz hizmetler</h3>
-      <ul class="svc-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/filtre-degisimi" class="card-link"><strong>Filtre değişimi</strong></a> – ön filtre, karbon filtre ve membran değişimi</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/su-aritma-bakimi" class="card-link"><strong>Periyodik bakım</strong></a> – basınç, akış, tank ve hijyen kontrolü</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/cihaz-montaji" class="card-link"><strong>Cihaz montajı</strong></a> – tezgah altı ve tezgah üstü kurulum, taşınma montajı</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><a href="/ariza-onarim" class="card-link"><strong>Arıza ve onarım</strong></a> – su gelmemesi, sızıntı, pompa ve tank sorunları</span></li>
-      </ul>
-      <h3>Beşiktaş mahalleleri</h3>
-      <div class="svc-others">
-        <a href="/istanbul/besiktas/abbasaga-mahallesi-su-aritma">Abbasağa Mahallesi</a>
-        <a href="/istanbul/besiktas/akat-mahallesi-su-aritma">Akat Mahallesi</a>
-        <a href="/istanbul/besiktas/arnavutkoy-mahallesi-su-aritma">Arnavutköy Mahallesi</a>
-        <a href="/istanbul/besiktas/balmumcu-mahallesi-su-aritma">Balmumcu Mahallesi</a>
-        <a href="/istanbul/besiktas/bebek-mahallesi-su-aritma">Bebek Mahallesi</a>
-        <a href="/istanbul/besiktas/cihannuma-mahallesi-su-aritma">Cihannüma Mahallesi</a>
-        <a href="/istanbul/besiktas/dikilitas-mahallesi-su-aritma">Dikilitaş Mahallesi</a>
-        <a href="/istanbul/besiktas/etiler-mahallesi-su-aritma">Etiler Mahallesi</a>
-        <a href="/istanbul/besiktas/gayrettepe-mahallesi-su-aritma">Gayrettepe Mahallesi</a>
-        <a href="/istanbul/besiktas/konaklar-mahallesi-su-aritma">Konaklar Mahallesi</a>
-        <a href="/istanbul/besiktas/kultur-mahallesi-su-aritma">Kültür Mahallesi</a>
-        <a href="/istanbul/besiktas/kurucesme-mahallesi-su-aritma">Kuruçeşme Mahallesi</a>
-        <a href="/istanbul/besiktas/levazim-mahallesi-su-aritma">Levazım Mahallesi</a>
-        <a href="/istanbul/besiktas/levent-mahallesi-su-aritma">Levent Mahallesi</a>
-        <a href="/istanbul/besiktas/mecidiye-mahallesi-su-aritma">Mecidiye Mahallesi</a>
-        <a href="/istanbul/besiktas/muradiye-mahallesi-su-aritma">Muradiye Mahallesi</a>
-        <a href="/istanbul/besiktas/nisbetiye-mahallesi-su-aritma">Nisbetiye Mahallesi</a>
-        <a href="/istanbul/besiktas/ortakoy-mahallesi-su-aritma">Ortaköy Mahallesi</a>
-        <a href="/istanbul/besiktas/sinanpasa-mahallesi-su-aritma">Sinanpaşa Mahallesi</a>
-        <a href="/istanbul/besiktas/turkali-mahallesi-su-aritma">Türkali Mahallesi</a>
-        <a href="/istanbul/besiktas/ulus-mahallesi-su-aritma">Ulus Mahallesi</a>
-        <a href="/istanbul/besiktas/visnezade-mahallesi-su-aritma">Vişnezade Mahallesi</a>
-        <a href="/istanbul/besiktas/yildiz-mahallesi-su-aritma">Yıldız Mahallesi</a>
-      </div>
-      <h3>Servis nasıl işler?</h3>
-      <ol class="svc-steps">
-        <li><strong>Randevu</strong><span>Bizi arayın ya da aşağıdaki formu doldurun, size uygun gün ve saati birlikte belirleyelim.</span></li>
-        <li><strong>Yerinde kontrol</strong><span>Teknisyenimiz adresinize gelir, cihazı inceler ve yapılacak işlemi size anlatır.</span></li>
-        <li><strong>Servis</strong><span>Onayınızla işlemi tamamlar, cihazı test ederek teslim ederiz.</span></li>
-        <li><strong>Takip</strong><span>Bir sonraki bakım ve filtre değişim zamanını kayda alır, zamanı geldiğinde hatırlatırız.</span></li>
-      </ol>
-      <h3>Sıkça sorulan sorular</h3>
-      <div class="svc-faq">
-        <details><summary>Beşiktaş&#x27;ta hangi mahallelere hizmet veriyorsunuz?</summary><p>Beşiktaş ilçesindeki 23 mahallenin tamamına randevulu servis veriyoruz. Mahallenizi bu sayfadaki listeden seçebilirsiniz.</p></details>
-        <details><summary>Beşiktaş&#x27;ta filtre değişimi için nasıl randevu alırım?</summary><p>Bizi 0850 307 88 34 numarasından arayabilir ya da bu sayfadaki formu doldurabilirsiniz. Ekibimiz size dönüş yaparak uygun gün ve saati belirler.</p></details>
-        <details><summary>Her marka su arıtma cihazına bakıyor musunuz?</summary><p>Ev tipi su arıtma cihazlarının yaygın modellerinde bakım, filtre değişimi ve onarım yapıyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli.</p></details>
-      </div>
-      <h3>Yakın ilçeler</h3>
-      <div class="svc-others">
-        <a href="/istanbul/sisli-su-aritma">Şişli Su Arıtma Servisi →</a>
-        <a href="/istanbul/beyoglu-su-aritma">Beyoğlu Su Arıtma Servisi →</a>
-        <a href="/istanbul/sariyer-su-aritma">Sarıyer Su Arıtma Servisi →</a>
-        <a href="/istanbul/kagithane-su-aritma">Kağıthane Su Arıtma Servisi →</a>
-        <a href="/istanbul">Tüm İstanbul ilçeleri →</a>
-      </div>
-      <h3 id="randevu">Randevu talebi oluşturun</h3>
-      <form class="form form-rect" action="https://formsubmit.co/de685ffa2ce98a910329b1fe1a10a7a1" method="POST">
-        <input type="hidden" name="_subject" value="Yeni Randevu Talebi - Filtre Bakım ve Onarım (Beşiktaş)">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://filtrebakimveonarim.com/tesekkurler">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="il" value="İstanbul">
-        <label>Ad Soyad</label>
-        <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
-        <label>Telefon</label>
-        <input type="tel" name="telefon" placeholder="05XX XXX XX XX" inputmode="tel" pattern="[0-9 ()+\-]{10,17}" title="Lütfen geçerli bir telefon numarası girin (örn. 0532 123 45 67)" required>
-        <label>İlçe</label>
-        <input type="text" name="ilce" value="Beşiktaş" required>
-        <label>Mesajınız</label>
-        <textarea name="mesaj" placeholder="Talebinizi kısaca yazın"></textarea>
-        <label class="kvkk-row">
-          <input type="checkbox" required style="width:auto;">
-          <span><a href="/kvkk" style="color:var(--teal);font-weight:600;">KVKK Aydınlatma Metni</a>'ni okudum ve bilgilendirildim.</span>
-        </label>
-        <button type="submit" class="btn btn-primary" style="justify-content:center;">Randevu Talebi Gönder</button>
-      </form>
+    <div class="bg-intro">
+      <div><p>Beşiktaş&#x27;ta su arıtma cihazınızın filtre değişimi, bakımı ya da arızası için randevulu servis hizmeti sunuyoruz. Beşiktaş içindeki tüm mahallelere randevu planlıyoruz.</p><p>Beşiktaş, İstanbul&#x27;un Avrupa Yakası ilçelerinden biridir. Aşağıdaki listeden mahallenizi seçerek size özel sayfadan randevu talebi oluşturabilirsiniz.</p><div class="bg-checks"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Randevulu servis</div><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Yerinde tespit</div><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Onayınız olmadan işlem yok</div><div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Garantili parça ve işçilik</div></div></div>
+      <div class="bg-img"><img src="/assets/ai/servis-4-filtre-degisim.jpg" alt="Su arıtma servisi" loading="lazy"></div>
     </div>
   </div>
 </section>
+<section class="bg-section alt">
+  <div class="container">
+    <div class="bg-head">
+      <div class="section-head"><span class="kicker">Beşiktaş Mahalleleri</span><h2>23 mahallede hizmetinizdeyiz</h2></div>
+      <input id="bgFiltre" class="bg-filter" type="search" placeholder="Mahallenizi arayın…" aria-label="Mahalle ara">
+    </div>
+    <div class="bg-grid mah" id="bgListe">
+      <a href="/istanbul/besiktas/abbasaga-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Abbasağa Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Abbasağa Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/akat-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Akat Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Akat Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/arnavutkoy-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Arnavutköy Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Arnavutköy Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/balmumcu-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Balmumcu Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Balmumcu Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/bebek-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Bebek Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Bebek Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/cihannuma-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Cihannüma Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Cihannüma Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/dikilitas-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Dikilitaş Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Dikilitaş Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/etiler-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Etiler Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Etiler Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/gayrettepe-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Gayrettepe Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Gayrettepe Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/konaklar-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Konaklar Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Konaklar Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/kultur-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Kültür Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Kültür Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/kurucesme-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Kuruçeşme Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Kuruçeşme Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/levazim-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Levazım Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Levazım Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/levent-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Levent Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Levent Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/mecidiye-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Mecidiye Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Mecidiye Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/muradiye-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Muradiye Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Muradiye Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/nisbetiye-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Nisbetiye Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Nisbetiye Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/ortakoy-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Ortaköy Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Ortaköy Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/sinanpasa-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Sinanpaşa Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Sinanpaşa Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/turkali-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Türkali Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Türkali Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/ulus-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Ulus Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Ulus Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/visnezade-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Vişnezade Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Vişnezade Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="/istanbul/besiktas/yildiz-mahallesi-su-aritma" class="bg-card avrupa" data-ara="Yıldız Mahallesi"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Yıldız Mahallesi</b><small>Beşiktaş</small></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+<section class="bg-section alt">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Hizmetlerimiz</span><h2>Beşiktaş&#x27;ta su arıtma hizmetleri</h2><p>Filtre değişiminden arıza onarımına kadar ihtiyacınız olan her hizmet için randevu oluşturabilirsiniz.</p></div>
+    <div class="bg-svc">
+      <a href="/filtre-degisimi" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.85.99 6.57 2.6"/><path d="M21 3v6h-6"/></svg></div><h3>Filtre Değişimi</h3><p>Ön filtre, karbon filtre ve membran değişimi; değişim sonrası akış ve sızdırmazlık testi.</p><span class="more">Detaylı bilgi →</span></a>
+      <a href="/su-aritma-bakimi" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Periyodik Bakım</h3><p>Basınç, akış, tank ve hijyen kontrolü ile cihazınızın verimli çalışmasını sağlarız.</p><span class="more">Detaylı bilgi →</span></a>
+      <a href="/cihaz-montaji" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Cihaz Montajı</h3><p>Tezgah altı ve tezgah üstü kurulum, taşınma sonrası söküm ve yeniden montaj.</p><span class="more">Detaylı bilgi →</span></a>
+      <a href="/ariza-onarim" class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><h3>Arıza ve Onarım</h3><p>Su gelmemesi, sızıntı, pompa ve tank sorunlarında yerinde tespit ve onarım.</p><span class="more">Detaylı bilgi →</span></a>
+    </div>
+  </div>
+</section>
+<section class="bg-section">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Nasıl Çalışıyoruz</span><h2>4 adımda servis</h2></div>
+    <div class="bg-steps">
+      <div class="bg-step"><b>Randevu</b><span>Bizi arayın ya da formu doldurun, size uygun gün ve saati birlikte belirleyelim.</span></div>
+      <div class="bg-step"><b>Yerinde kontrol</b><span>Teknisyenimiz adresinize gelir, cihazı inceler ve yapılacak işlemi size anlatır.</span></div>
+      <div class="bg-step"><b>Servis</b><span>Onayınızla işlemi tamamlar, cihazı test ederek teslim ederiz.</span></div>
+      <div class="bg-step"><b>Takip</b><span>Bir sonraki bakım ve filtre değişim zamanını kayda alır, zamanı geldiğinde hatırlatırız.</span></div>
+    </div>
+  </div>
+</section>
+<section class="bg-section" style="padding-top:0;">
+  <div class="container">
+    <div class="bg-band">
+      <div><h3>Beşiktaş&#x27;ta su arıtma servisine mi ihtiyacınız var?</h3><p>Hemen arayın, size uygun gün ve saati birlikte belirleyelim.</p></div>
+      <a href="tel:08503078834" class="tel"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0850 307 88 34</a>
+    </div>
+  </div>
+</section>
+<section class="bg-section alt" id="randevu">
+  <div class="container">
+    <div class="bg-two">
+      <div>
+        <div class="section-head" style="margin-bottom:26px;"><span class="kicker">Merak Edilenler</span><h2>Sıkça sorulan sorular</h2></div>
+        <div class="svc-faq">
+        <details><summary>Beşiktaş&#x27;ta hangi mahallelere hizmet veriyorsunuz?</summary><p>Beşiktaş ilçesindeki 23 mahallenin tamamına randevulu servis veriyoruz. Mahallenizi bu sayfadaki listeden seçebilirsiniz.</p></details>
+        <details><summary>Beşiktaş&#x27;ta filtre değişimi için nasıl randevu alırım?</summary><p>Bizi 0850 307 88 34 numarasından arayabilir ya da bu sayfadaki formu doldurabilirsiniz. Ekibimiz size dönüş yaparak uygun gün ve saati belirler.</p></details>
+        <details><summary>Her marka su arıtma cihazına bakıyor musunuz?</summary><p>Ev tipi su arıtma cihazlarının yaygın modellerinde bakım, filtre değişimi ve onarım yapıyoruz. Cihazınızın markasını ve modelini randevu sırasında belirtmeniz yeterli.</p></details>
+        <details><summary>Onarıma başlamadan fiyat söylüyor musunuz?</summary><p>Evet. Teknisyenimiz cihazı inceledikten sonra yapılacak işlemi ve ücretini size söyler. İşlem ancak onayınızla yapılır.</p></details>
+        </div>
+      </div>
+      <div class="bg-formcard">
+        <h3>Online randevu talebi</h3>
+        <p>Formu doldurun, ekibimiz sizi arayarak uygun gün ve saati belirlesin.</p>
+        <form class="form" action="https://formsubmit.co/de685ffa2ce98a910329b1fe1a10a7a1" method="POST">
+          <input type="hidden" name="_subject" value="Yeni Randevu Talebi - Filtre Bakım ve Onarım (Beşiktaş)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://filtrebakimveonarim.com/tesekkurler">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="il" value="İstanbul">
+          <label>Ad Soyad</label>
+          <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
+          <label>Telefon</label>
+          <input type="tel" name="telefon" placeholder="05XX XXX XX XX" inputmode="tel" pattern="[0-9 ()+\-]{10,17}" title="Lütfen geçerli bir telefon numarası girin (örn. 0532 123 45 67)" required>
+          <label>İlçe</label>
+          <input type="text" name="ilce" value="Beşiktaş" placeholder="İlçeniz" required>
+          <label>Mesajınız</label>
+          <textarea name="mesaj" placeholder="Talebinizi kısaca yazın"></textarea>
+          <label class="kvkk-row">
+            <input type="checkbox" required style="width:auto;">
+            <span><a href="/kvkk" style="color:var(--teal);font-weight:600;">KVKK Aydınlatma Metni</a>'ni okudum ve bilgilendirildim.</span>
+          </label>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;">Randevu Talebi Gönder</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bg-section">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:22px;"><span class="kicker">Yakın İlçeler</span><h2>Komşu ilçelerde de hizmetinizdeyiz</h2></div>
+    <div class="bg-chips">
+        <a href="/istanbul/sisli-su-aritma"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Şişli</a>
+        <a href="/istanbul/beyoglu-su-aritma"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Beyoğlu</a>
+        <a href="/istanbul/sariyer-su-aritma"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Sarıyer</a>
+        <a href="/istanbul/kagithane-su-aritma"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kağıthane</a>
+        <a href="/istanbul"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Tüm İstanbul ilçeleri</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('bgFiltre'); if(!f) return;
+  var tr=function(s){return (s||'').toLocaleLowerCase('tr');};
+  f.addEventListener('input',function(){ var q=tr(f.value.trim());
+    document.querySelectorAll('#bgListe .bg-card').forEach(function(c){ c.hidden = q && tr(c.getAttribute('data-ara')).indexOf(q)<0; }); });
+})();
+</script>
 
 <footer>
   <div class="container">
