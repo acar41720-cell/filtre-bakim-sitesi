@@ -17,5 +17,8 @@
 /anasayfa                       /                 301
 /ana-sayfa                      /                 301
 
+# Sayfa uretim araclari yayinlanmasin
+/tools/*                        /                 404!
+
 # Bilinmeyen eski/kırık adresler ana sayfaya yönlensin
 /*                              /                 404
